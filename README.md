@@ -1,4 +1,4 @@
-# Amarachukwu Kalu-Awa | Personal Portfolio
+# Personal Portfolio
 
 A portfolio website showcasing my programming projects,
 technical skills, achievements, and creative interests.
