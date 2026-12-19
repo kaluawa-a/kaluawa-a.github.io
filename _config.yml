@@ -1,0 +1,35 @@
+profile:
+  name: "Amarachukwu Kalu-Awa"
+  role: "Computer Science student @ JAC"
+  bio: "I build fun tool for the average netizen"
+  now: "Working on a desktop mod manager for The Sims 4 // finding new albums to listen to"
+  school: "Computer programming · Web and desktop development"
+  skills: "C# / JavaScript / React / Node.js / MongoDB / Python / Kotlin"
+  lab: "Tap the wave above to change its shape, or tap the pond to feed the koi."
+  github: "kaluawa-a"
+  one: "IDG (Intern Developed Garbage) Reservation Service"
+  two: "Sims 4 Mod Manager"
+  three: "Aqua-Lib"
+  desc1: "Lab users can browse tools and request pickup and return dates. Administrators review requests and track inventory in one dashboard."
+  desc2: "A desktop app in development for players with large mod collections. Planned features include choosing a mods folder and filtering files."
+  desc3: "An aquarium-themed manga library where readers can browse and read manga in their browser."
+  tech1: "MongoDB · Express · React · Node.js · Deprecated"
+  tech2: "C# · Work in progress"
+  tech3: "HTML · CSS · JavaScript"
+  repo1: "IDG-Reservation-Service"
+  repo2: "JUNO-Sims4-Mod-Manager"
+  repo3: "Aqua-Lib"
+  interests: "Outside of coding, I'm into music, writing, graphic design, and 3D rendering."
+  award_title: "JACHACKS 2025"
+  award_text: "I won the “Best Use of Domain Name” award."
+  volunteering_title: "Volunteer Event Coordinator"
+  volunteering_text: "I coordinate events at my college for the Peace and Social Justice Studies certificate program."
+  workshop_title: "Digital Marketing"
+  workshop_text: "I participated in a digital marketing workshop through Digital Moment’s Social Innovation Lab."
+
+influences:
+  - {"name":"Rafael Vincent de Guzman","url":"https://rvdeguzman.com/","note":"The conversational intro, “now” section and interactive koi pond inspired my own."}
+  - {"name":"Mann Patel","url":"https://www.mannrp.dev/en","note":"The separate spaces for projects, academics and experiments helped me organize my work."}
+  - {"name":"Allan Wang","url":"https://allanwang.dev/","note":"Introducing myself through the things I build."}
+  - {"name":"Colin Moy","url":"https://colin-moy.webflow.io/","note":"Using playful typography to give a page personality."}
+  - {"name":"Bruno Simon","url":"https://bruno-simon.com/","note":"Giving visitors something to play with while they explore."}

@@ -1,0 +1,105 @@
+---
+layout: null
+---
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ site.profile.name | escape }} — Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,930px);background:#101113;color:#f6f5ef;font:16px/1.55 Arial,sans-serif;--pink:#ff98cd;--line:#333638}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--pink)}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}nav,footer,small,time,summary,b,.tag{font:13px/1.5 Consolas,monospace}nav{padding:25px 0;border-bottom:1px solid var(--line)}time{margin-right:auto;color:var(--pink)}header{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:55px 0 34px}h1{font-size:clamp(44px,7vw,78px);line-height:1;letter-spacing:-.07em;margin:14px 0 20px}b,small,.tag{color:var(--pink)}p{color:#bfc2c6;margin:8px 0}button{background:none;border:0;padding:0;cursor:pointer}svg{width:100%;display:block}aside{border-left:2px solid var(--pink);padding-left:16px;color:#ddd}h2{font-size:30px;letter-spacing:-.05em;margin:52px 0 14px}article,footer{border-top:1px solid var(--line);padding:22px 0}h3{font-size:22px;margin:0;letter-spacing:-.035em}article p{max-width:640px}article a{font:14px monospace;color:var(--pink);white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:38px 0}details{border:1px solid var(--line);padding:20px;border-radius:14px;background:#191b1d}summary{cursor:pointer}footer{margin-top:24px}em{display:block;text-align:center;color:#ffc2e1;font:12px monospace;padding:10px} @media(max-width:650px){header,.grid{grid-template-columns:1fr}button{width:230px;justify-self:center}header{padding:32px 0 10px}nav{gap:10px}nav,time{font-size:12px}h3{font-size:19px}}
+
+.pond{display:block;overflow:hidden;white-space:pre;color:#ff98cd;font:14px/14px "Segoe UI Symbol","DejaVu Sans Mono",monospace;height:154px;margin:20px 0 0;cursor:crosshair;user-select:none}.pond:focus-visible{outline:1px dotted pink}
+.influences ul{list-style:none;padding:0}
+.influences li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns: minmax(210px,32%) 1fr;gap:12px}
+.influences a{color:#ff98cd;align-self:start}
+.influences a:hover{text-decoration:underline}
+.influences p{margin:0}
+@media(max-width:650px){.influences li{grid-template-columns:1fr;gap:4px}}
+</style>
+<nav><time>●</time><a href="#about">about</a><a href="#work">work</a><a href="#more">more</a><a href="#contact">connect</a></nav>
+
+<header id="about"><div><small>{{ site.profile.role | escape }}</small><h1>hi, i'm<br>{{ site.profile.name | escape }}<b style="font:inherit">.</b></h1><p>{{ site.profile.bio | escape }}</p><p>{{ site.profile.interests | escape }}</p></div>
+<button aria-label="Change wave pattern"><svg viewBox="0 0 360 250" aria-hidden="true"></svg></button></header>
+<aside><b>now &nbsp; / &nbsp;</b>{{ site.profile.now | escape }}</aside>
+<pre class="pond" tabindex="0" role="img" aria-label="Pink koi pond. Click, tap or focus and type to feed the fish."></pre>
+<main id="work"><h2>selected work <small> / 03</small></h2>
+<article><div class="row"><h3><small>01 &nbsp;</small>{{ site.profile.one | escape }}</h3><a href="https://github.com/{{ site.profile.github | escape }}/{{ site.profile.repo1 | escape }}" aria-label="{{ site.profile.one | escape }} on GitHub">GitHub ↗</a></div><p>{{ site.profile.desc1 | escape }}</p><span class="tag">{{ site.profile.tech1 | escape }}</span></article><article><div class="row"><h3><small>02 &nbsp;</small>{{ site.profile.two | escape }}</h3><a href="https://github.com/{{ site.profile.github | escape }}/{{ site.profile.repo2 | escape }}" aria-label="{{ site.profile.two | escape }} on GitHub">GitHub ↗</a></div><p>{{ site.profile.desc2 | escape }}</p><span class="tag">{{ site.profile.tech2 | escape }}</span></article><article><div class="row"><h3><small>03 &nbsp;</small>{{ site.profile.three | escape }}</h3><a href="https://github.com/{{ site.profile.github | escape }}/{{ site.profile.repo3 | escape }}" aria-label="{{ site.profile.three | escape }} on GitHub">GitHub ↗</a></div><p>{{ site.profile.desc3 | escape }}</p><span class="tag">{{ site.profile.tech3 | escape }}</span> &nbsp; <a href="https://kaluawa-a.github.io/Aqua-Lib/">Live demo ↗</a></article>
+<section id="more"><h2>awards &amp; involvement</h2>
+<article><small>award</small><h3>{{ site.profile.award_title | escape }}</h3><p>{{ site.profile.award_text | escape }}</p></article>
+<article><small>volunteering</small><h3>{{ site.profile.volunteering_title | escape }}</h3><p>{{ site.profile.volunteering_text | escape }}</p></article>
+<article><small>workshop</small><h3>{{ site.profile.workshop_title | escape }}</h3><p>{{ site.profile.workshop_text | escape }}</p></article>
+</section>
+<div class="grid"><details open><summary>background & skills</summary><p>{{ site.profile.school | escape }}</p><small>{{ site.profile.skills | escape }}</small></details><details open><summary>the lab</summary><p>{{ site.profile.lab | escape }}</p></details></div>
+<section class="influences" aria-labelledby="influence-title">
+<h2 id="influence-title">website influences</h2>
+<ul>{% for ref in site.influences %}<li><a href="{{ ref.url | escape }}">{{ ref.name | escape }} ↗</a><p>{{ ref.note | escape }}</p></li>{% endfor %}</ul>
+</section></main>
+<footer id="contact">let's connect <a href="https://github.com/{{ site.profile.github | escape }}">GitHub ↗</a></footer>
+<script>
+const q=s=>document.querySelector(s);
+function tick(){q('time').textContent='● '+new Date().toTimeString().slice(0,8)}tick();setInterval(tick,1000);
+let phase=0;
+function wave(){let lines='';for(let j=0;j<42;j++){let d='';for(let x=0;x<=320;x+=2){let t=x/320*Math.PI,y=125+(j-21)*2.6+Math.sin(t)*(52*Math.sin(t*2+j*.08+phase)+21*Math.cos(t*4-j*.1));d+=(x?'L':'M')+(x+25)+' '+y}lines+='<path d="'+d+'" stroke="currentColor" opacity="'+(.23+j/56)+'"/>'}q('svg').innerHTML='<g fill="none" color="#ff98cd" transform="rotate(-14 180 125)">'+lines+'</g>';phase+=1.4}wave();q('button').onclick=wave;
+
+</script><script>
+(()=>{
+const pond=document.querySelector('.pond'),tau=Math.PI*2,rand=Math.random
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let W,H=44,fish=[],rings=[],food=[],last=0,frame=0
+function target(){return [7+rand()*(W-14),6+rand()*32]}
+function resize(){
+ pond.textContent='⣿'.repeat(10)
+ let range=document.createRange();range.selectNodeContents(pond)
+ W=2*Math.max(12,Math.floor(10*pond.clientWidth/range.getBoundingClientRect().width))
+ fish=Array.from({length:W<100?3:5},(_,i)=>{
+ let x=W*(i+.5)/(W<100?3:5),y=10+i*13%25,a=i%2?2.8:-.35
+ return {x,y,a,goal:target(),speed:.42+rand()*.24,body:Array.from({length:22},(_,k)=>[x-k*Math.cos(a),y-k*Math.sin(a)])}
+ })
+ food=[];rings=[];draw()
+}
+function drop(x,y){
+ food.push([x,y,frame]);rings.push([x,y,frame]);if(food.length>6)food.shift();draw()
+}
+pond.onpointerdown=e=>{let b=pond.getBoundingClientRect();drop((e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height)}
+pond.onkeydown=e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1){e.preventDefault();drop(...target())}}
+function draw(){
+ let bits=new Uint8Array(W/2*11)
+ function dot(x,y){x=Math.round(x);y=Math.round(y);if(x>=0&&x<W&&y>=0&&y<H)bits[(y>>2)*(W/2)+(x>>1)]|=[1,2,4,64,8,16,32,128][(y&3)+4*(x&1)]}
+ for(let [x,y,t] of rings){let r=1+(frame-t)*.43;for(let a=0;a<tau;a+=.18)dot(x+r*Math.cos(a),y+r*Math.sin(a))}
+ for(let [x,y] of food){dot(x,y);dot(x+1,y);dot(x,y+1)}
+ fish.forEach(({body},i)=>{
+ body.forEach(([x,y],k)=>{
+ let [u,v]=body[k+1]||body[k-1],a=Math.atan2(y-v,x-u),dx=-Math.sin(a),dy=Math.cos(a)
+ let sway=Math.sin(frame*.21-k*.41+i)*2.3*(k/21)**2
+ let radius=k<17?Math.max(.45,2.7*Math.sin((k+2)*Math.PI/19)**.75):.5+(k-17)*.56
+ for(let j=-radius;j<=radius;j+=.45){
+ if(k>18&&Math.abs(j)<(k-18)*.49)continue
+ if(k===2&&Math.abs(j)>1&&Math.abs(j)<2)continue
+ if(k>3&&k<13&&Math.sin(k*1.3+i)+Math.cos(j*1.6+i)>1.2)continue
+ dot(x+dx*(sway+j),y+dy*(sway+j))
+ }
+ if(k>=5&&k<=8)for(let side of [-1,1])for(let j=3;j<=5-Math.abs(7-k);j++)dot(x+side*j*dx,y+side*j*dy)
+ })
+ })
+ let rows=[];for(let j=0;j<bits.length;j+=W/2)rows.push(String.fromCharCode(...bits.slice(j,j+W/2).reduce((a,b)=>{a.push(10240+b);return a},[])))
+ pond.textContent=rows.join('\n')
+}
+function tick(t){
+ if(t-last>=40&&!motion.matches&&pond.getBoundingClientRect().bottom>0){
+ last=t;frame++;rings=rings.filter(r=>frame-r[2]<29);food=food.filter(r=>frame-r[2]<190)
+ for(let f of fish){
+ let dist=p=>Math.hypot(p[0]-f.x,p[1]-f.y)
+ let snack=food.find(p=>dist(p)<W*.45+12)
+ if(snack&&dist(snack)<3){food.splice(food.indexOf(snack),1);rings.push([...snack.slice(0,2),frame]);snack=null;f.goal=target()}
+ if(dist(f.goal)<5||rand()<.006)f.goal=target()
+ let [x,y]=snack||f.goal,d=Math.atan2(y-f.y,x-f.x)-f.a
+ f.a+=Math.max(-.15,Math.min(.15,Math.atan2(Math.sin(d),Math.cos(d))))
+ let speed=f.speed*(snack?1.65:1)
+ f.x=Math.max(1,Math.min(W-2,f.x+speed*Math.cos(f.a)));f.y=Math.max(1,Math.min(H-2,f.y+speed*Math.sin(f.a)))
+ let u=f.x,v=f.y
+ f.body.forEach((p,k)=>{let a=Math.atan2(p[1]-v,p[0]-u);p[0]=u+=k?Math.cos(a):0;p[1]=v+=k?Math.sin(a):0})
+ }
+ draw()
+ }
+ requestAnimationFrame(tick)
+}
+resize();window.addEventListener('resize',resize);requestAnimationFrame(tick)
+})()
+</script></html>
